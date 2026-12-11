@@ -1313,6 +1313,11 @@ button {
   align-items: center;
 }
 
+.experience-showcase.revealed:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
 .exp-media {
   position: relative;
   border-radius: var(--radius-lg);
@@ -1354,6 +1359,8 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-bottom: 0.8rem;
 }
 
@@ -1412,7 +1419,8 @@ button {
 .exp-footer-actions {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
 }
 
 .badge-verified {
@@ -1422,6 +1430,141 @@ button {
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--accent-emerald);
+}
+
+.badge-program {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+}
+
+.exp-skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Develop for Good Visual Media Panel */
+.exp-media-design {
+  background: radial-gradient(circle at 25% 20%, rgba(0, 242, 254, 0.16), transparent 55%),
+              radial-gradient(circle at 80% 80%, rgba(79, 172, 254, 0.18), transparent 60%),
+              linear-gradient(145deg, #0b1326 0%, #091020 100%);
+  border: 1px solid rgba(0, 242, 254, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.exp-design-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 242, 254, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 254, 0.06) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 35%, transparent 90%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 35%, transparent 90%);
+  pointer-events: none;
+}
+
+.exp-design-glow {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.22) 0%, rgba(79, 172, 254, 0.1) 45%, transparent 72%);
+  filter: blur(18px);
+  transition: transform var(--transition-normal), opacity var(--transition-normal);
+  pointer-events: none;
+}
+
+.experience-showcase--design:hover .exp-design-glow {
+  transform: scale(1.15);
+}
+
+.exp-badge-cyan {
+  z-index: 2;
+  border-color: rgba(0, 242, 254, 0.45);
+  color: var(--accent-cyan);
+}
+
+.exp-design-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+  margin-top: 1.4rem;
+}
+
+.exp-design-icon-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(79, 172, 254, 0.2));
+  border: 1px solid rgba(0, 242, 254, 0.45);
+  box-shadow: 0 0 24px rgba(0, 242, 254, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  color: var(--accent-cyan);
+  margin-bottom: 0.35rem;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.experience-showcase--design:hover .exp-design-icon-ring {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 32px rgba(0, 242, 254, 0.38);
+}
+
+.exp-design-label {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.exp-design-sublabel {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+}
+
+.exp-design-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.exp-design-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(13, 21, 38, 0.85);
+  border: 1px solid rgba(79, 172, 254, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.exp-design-chips span i {
+  color: var(--accent-cyan);
+  font-size: 0.7rem;
 }
 
 /* Extracurricular secondary cards */
@@ -2258,6 +2401,11 @@ button {
   .extracurricular-grid {
     grid-template-columns: 1fr;
   }
+
+  .experience-showcase {
+    padding: 1.6rem;
+    gap: 1.6rem;
+  }
   
   .form-row {
     grid-template-columns: 1fr;
@@ -2289,5 +2437,29 @@ button {
   
   .skills-grid {
     grid-template-columns: 1fr;
+  }
+
+  .exp-media {
+    height: 260px;
+  }
+
+  .exp-media-design {
+    height: auto;
+    min-height: 270px;
+    padding: 3.4rem 1rem 1.4rem;
+  }
+
+  .exp-design-center {
+    margin-top: 0;
+  }
+
+  .exp-design-icon-ring {
+    width: 60px;
+    height: 60px;
+    font-size: 1.6rem;
+  }
+
+  .exp-role {
+    font-size: 1.45rem;
   }
 }
